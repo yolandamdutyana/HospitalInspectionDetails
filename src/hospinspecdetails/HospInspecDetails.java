@@ -58,89 +58,91 @@ public class HospInspecDetails implements ActionListener{
         JLabel yrs = new JLabel("Years Since Last Inspection:");
         yrs.setBounds(10,100,170,10);
         
-   hNameTxt.setBounds(100,10,100,20);
-   hLocTxt.setBounds(100,70,150,20);
-   yrscb.setBounds(100,130,200,20);
+        hNameTxt.setBounds(100,10,100,20);
+        hLocTxt.setBounds(100,70,150,20);
+        yrscb.setBounds(100,130,200,20);
    
-   JMenuBar menuBar = new JMenuBar();
-   JMenu menu = new JMenu("A Menu");
-    menu.setMnemonic(KeyEvent.VK_A);
-    menu.getAccessibleContext().setAccessibleDescription(
-        "The only menu in this program that has menu items");
-menuBar.add(menu);
+            JMenuBar menuBar = new JMenuBar();
+            JMenu menu = new JMenu("A Menu");
+                menu.setMnemonic(KeyEvent.VK_A);
+                menu.getAccessibleContext().setAccessibleDescription(
+                        "The only menu in this program that has menu items");
+                    menuBar.add(menu);
    
-   yrscb.addItem("1 year");
-   yrscb.addItem("2 years");
-   yrscb.addItem("3 years");
-   yrscb.addItem("4 years");
-   yrscb.addItem("5 years");
+        yrscb.addItem("1 year");
+        yrscb.addItem("2 years");
+        yrscb.addItem("3 years");
+        yrscb.addItem("4 years");
+        yrscb.addItem("5 years");
+        
+        frame.add(hname);
+        frame.add(hNameTxt);
+        frame.add(hloc);
+        frame.add(hLocTxt); 
+        frame.add(yrs);
+        frame.add(yrscb);
+        
+        JPanel pan1 = new JPanel();
+        pan1.setBounds(10,300,200,100);
+        frame.add(pan1);
    
-   
-   frame.add(hname);
-   frame.add(hNameTxt);
-   frame.add(hloc);
-   frame.add(hLocTxt); 
-   frame.add(yrs);
-   frame.add(yrscb);
-   
- 
-   JPanel pan1 = new JPanel();
-   pan1.setBounds(10,300,200,100);
-   frame.add(pan1);
-   
-   save.setBounds(10, 300, 100, 50);
-   pan1.add(save);
-   
-   
-   print.setBounds(100, 300, 200, 50);
-   pan1.add(print);
-   
-   writeto.setBounds(100, 300, 300, 50);
-   pan1.add(writeto);
-   HospInspecDetails obj = new  HospInspecDetails();
-   save.addActionListener((ActionListener) obj);
-   print.addActionListener((ActionListener) obj);
-   writeto.addActionListener((ActionListener) obj);
-   
-   
-   frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-   JFrame.setDefaultLookAndFeelDecorated(true);
-   frame.setLayout(null);
-   frame.setVisible(true);
+        save.setBounds(10, 300, 100, 50);
+        pan1.add(save);
+
+
+        print.setBounds(100, 300, 200, 50);
+        pan1.add(print);
+
+        writeto.setBounds(100, 300, 300, 50);
+        pan1.add(writeto);
+        HospInspecDetails obj = new  HospInspecDetails();
+        save.addActionListener((ActionListener) obj);
+        print.addActionListener((ActionListener) obj);
+        writeto.addActionListener((ActionListener) obj);
+
+
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        JFrame.setDefaultLookAndFeelDecorated(true);
+        frame.setLayout(null);
+        frame.setVisible(true);
     }
     
     public void CaptureFile(){
     
-       try {
-          //create new file object and declare path and file name
-      File file = new File("hospitalinspectiondetails.txt");
-      //checks if file name does not exist
-      if (file.createNewFile()) {
-        System.out.println("File created: " + file.getName());
-        
-      } else {
-        System.out.println("File already exists.");
-      }
-    } catch (IOException e) {
-      System.out.println("An error occurred.");
-      e.printStackTrace();
-    }
+        try {
+           //create new file object and declare path and file name
+       File file = new File("hospitalinspectiondetails.txt");
+       //checks if file name does not exist
+       
+       if (file.createNewFile()) {
+            System.out.println("File created: " + file.getName());
+            } else {
+              System.out.println("File already exists.");
+             }
+       
+             } catch (IOException e) {
+               System.out.println("An error occurred.");
+               e.printStackTrace();
+             }
     }
     
     
     public void readFile(){
-      try {
-      File f = new File("hospitalinspectiondetails.txt");
-      Scanner myReader = new Scanner(f);
-      while (myReader.hasNextLine()) {
-        String data = myReader.nextLine();
-        System.out.println(data);
-      }
-      myReader.close();
-    } catch (FileNotFoundException e) {
-      System.out.println("An error occurred.");
-      e.printStackTrace();
-    }
+        
+        try {
+            
+            File f = new File("hospitalinspectiondetails.txt");
+            Scanner myReader = new Scanner(f);
+            while (myReader.hasNextLine()) {
+              String data = myReader.nextLine();
+              System.out.println(data);
+            }
+            
+            myReader.close();
+            } catch (FileNotFoundException e) {
+              System.out.println("An error occurred.");
+              e.printStackTrace();
+            }
 }
     public void writetoFile(){
     
@@ -190,16 +192,13 @@ menuBar.add(menu);
     @Override
     public void actionPerformed(ActionEvent e) {
         Object source = e.getSource();
-        if(source==save){
-        CaptureFile();           
-        }
-        else
-        if(source==print){
-            readFile();
-        }
-        else {
-            writetoFile();
-        }
+
+    if (source == save) {
+        writetoFile();
+    }
+    else if (source == print) {
+        readFile();
+    }
         }
     
 }
