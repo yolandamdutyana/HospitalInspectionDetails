@@ -32,6 +32,7 @@ public class HospInspecDetails implements ActionListener{
     //adding 'txt' to the end of vaiables to make it easier to distinguish them from JLabel variables
     public static JTextField hNameTxt = new JTextField(10);
     public static JTextField hLocTxt = new JTextField(10);
+    
     //public static JTextField idTxt = new JTextField(10);
     //yrs is the variable name for years since last insepction
     public static JComboBox yrscb = new JComboBox();
@@ -141,7 +142,50 @@ menuBar.add(menu);
       e.printStackTrace();
     }
 }
-    public void writetoFile(){}
+    public void writetoFile(){
+    
+        // Retrieve information entered by the user
+    String hospitalName = hNameTxt.getText();
+    String hospitalLocation = hLocTxt.getText();
+    String inspectionYears = (String) yrscb.getSelectedItem();
+
+    // Validate user input
+    if (hospitalName.isEmpty() || hospitalLocation.isEmpty()) {
+        JOptionPane.showMessageDialog(null,
+                "Please enter the hospital name and location.");
+        return;
+    }
+
+    try {
+        // Open the file in append mode
+        FileWriter fw = new FileWriter("hospitalinspectiondetails.txt", true);
+
+        // BufferedWriter writes information into the file
+        BufferedWriter bw = new BufferedWriter(fw);
+
+        bw.write("Hospital Inspection Details");
+        bw.newLine();
+        bw.write("Hospital Name: " + hospitalName);
+        bw.newLine();
+        bw.write("Hospital Location: " + hospitalLocation);
+        bw.newLine();
+        bw.write("Years Since Last Inspection: " + inspectionYears);
+        bw.newLine();
+        bw.write("---------------------------");
+        bw.newLine();
+
+        // Close the writer
+        bw.close();
+
+        JOptionPane.showMessageDialog(null,
+                "Hospital inspection details saved successfully!");
+
+    } catch (IOException e) {
+        JOptionPane.showMessageDialog(null,
+                "An error occurred while saving the information.");
+        e.printStackTrace();
+    }
+    }
 
     @Override
     public void actionPerformed(ActionEvent e) {
